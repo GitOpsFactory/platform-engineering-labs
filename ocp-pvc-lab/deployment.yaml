@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: storage-container
+          image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+          command:
+            - /bin/sh
+            - -c
+            - |
+              while true; do
+                echo "Hello, World!" > /data/hello.txt
+                sleep 5
+              done
+          volumeMounts:
+            - name: application-data
+              mountPath: /data
+      volumes:
+        - name: application-data
+          persistentVolumeClaim:
+            claimName: application-data

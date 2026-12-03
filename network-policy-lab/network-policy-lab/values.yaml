@@ -1,0 +1,12 @@
+apps:
+  - name: frontend
+    image: nginx:1.27
+    port: 80
+
+  - name: backend
+    image: nginx:1.27
+    port: 80
+
+  - name: database
+    image: nginx:1.27
+    port: 80 
